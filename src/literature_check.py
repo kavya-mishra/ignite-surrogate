@@ -23,11 +23,11 @@ def oh_onset(T0, P_atm, phi, const_v, t_end, frac=0.05):
     sim = ct.ReactorNet([r])
     sim.rtol, sim.atol = 1e-9, 1e-15
     iOH = gas.species_index("OH")
-    t, x = [0.0], [r.thermo.X[iOH]]
+    t, x = [0.0], [r.phase.X[iOH]]
     while sim.time < t_end:
         sim.step()
         t.append(sim.time)
-        x.append(r.thermo.X[iOH])
+        x.append(r.phase.X[iOH])
     t, x = np.array(t), np.array(x)
     ipk = int(np.argmax(x))
     if ipk >= len(x) - 1:

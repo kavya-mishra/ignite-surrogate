@@ -2,8 +2,8 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-g = pd.read_csv("data/raw_grid.csv", float_precision="round_trip")
-t = pd.read_csv("data/raw_test.csv", float_precision="round_trip")
+g = pd.read_csv("data/raw_grid.csv")
+t = pd.read_csv("data/raw_test.csv")
 
 # 1. Regression: these four were computed earlier with the same settings
 ref = {(960.0, 1.0, 1.0): 0.0030117007227621184, (980.0, 1.0, 1.0): 0.0005748677175316255,
